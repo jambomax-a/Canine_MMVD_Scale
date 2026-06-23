@@ -1,0 +1,208 @@
+:root {
+    --primary: #1e3a8a;
+    --accent: #ef4444;
+    --bg: #f8fafc;
+    --text: #1e293b;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+header {
+    background-color: var(--primary);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.btn-load {
+    background-color: #ffffff;
+    color: var(--primary);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+}
+
+main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+#editor-container {
+    flex: 1;
+    position: relative;
+    background-color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+}
+
+canvas {
+    cursor: crosshair;
+    max-width: 100%;
+    height: auto;
+}
+
+#sidebar {
+    width: 350px;
+    background: white;
+    border-left: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.05);
+    overflow-y: auto;
+}
+
+.step-card {
+    background: #f1f5f9;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--primary);
+}
+
+.step-card h3 {
+    margin-top: 0;
+    font-size: 1rem;
+    color: var(--primary);
+}
+
+.step-card p {
+    font-size: 0.875rem;
+    margin-bottom: 0;
+}
+
+.point-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.point-item {
+    padding: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.point-item.active {
+    background-color: #dbeafe;
+    font-weight: bold;
+}
+
+.point-item.completed {
+    color: #059669;
+}
+
+/* グループ分けのスタイル */
+.group-header {
+    background-color: #e2e8f0;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #475569;
+    margin-top: 0.5rem;
+    border-radius: 4px;
+}
+
+.point-item[data-group="VHS"] {
+    border-left: 3px solid #ef4444;
+}
+
+.point-item[data-group="VLAS"] {
+    border-left: 3px solid #eab308;
+}
+
+.point-item[data-group="M-VLAS"] {
+    border-left: 3px solid #06b6d4;
+}
+
+.point-item[data-group="REF"] {
+    border-left: 3px solid #10b981;
+}
+
+.results {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 2px solid #e2e8f0;
+}
+
+.results h2 {
+    font-size: 1.1rem;
+    margin-top: 0;
+}
+
+.result-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-family: monospace;
+    font-size: 1rem;
+}
+
+.controls {
+    margin-top: auto;
+    display: flex;
+    gap: 0.5rem;
+}
+
+button {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+.btn-reset {
+    background-color: #94a3b8;
+    color: white;
+}
+
+.btn-save {
+    background-color: var(--primary);
+    color: white;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+#guide-overlay {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    pointer-events: none;
+}

@@ -1,0 +1,7 @@
+# Ignore Pilot folder containing python scripts
+Pilot/
+
+# Ignore generated annotation JSON files and other temporary files
+*.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>MMVD 半自動アノテーションツール</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <h1>🐶 MMVD 半自動アノテーションツール</h1>
+        <div class="header-controls">
+            <input type="file" id="image-input" accept="image/*" style="display: none;">
+            <button class="btn-load" onclick="document.getElementById('image-input').click()">画像を選択</button>
+            <div id="status">画像を選択してください</div>
+        </div>
+    </header>
+    <main>
+        <div id="editor-container">
+            <canvas id="canvas"></canvas>
+            <div id="guide-overlay">画像を読み込んでください</div>
+        </div>
+        <div id="sidebar">
+            <div class="step-card">
+                <h3 id="current-step-title">1. T4前縁</h3>
+                <p id="current-step-desc">第4胸椎(T4)の頭側の縁をクリックしてください。</p>
+            </div>
+            <ul class="point-list" id="point-list"></ul>
+            <div class="results">
+                <h2>測定結果 (px)</h2>
+                <div id="results-content">
+                    <div class="result-row"><span>VHS (L):</span> <span id="vhs-l">-</span></div>
+                    <div class="result-row"><span>VHS (S):</span> <span id="vhs-s">-</span></div>
+                    <div class="result-row"><span>VLAS:</span> <span id="vlas">-</span></div>
+                    <div class="result-row"><span>M-VLAS:</span> <span id="m-vlas">-</span></div>
+                </div>
+                <p style="font-size: 0.75rem; color: #64748b; margin-top: 1rem;">※ピクセル値です。</p>
+            </div>
+            <div class="controls">
+                <button class="btn-reset" onclick="reset()">リセット</button>
+                <button class="btn-save" onclick="saveData()">保存</button>
+            </div>
+        </div>
+    </main>
+    <script src="annotator.js"></script>
+</body>
+
+</html>
